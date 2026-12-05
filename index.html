@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-  <html lang="hi"><head><meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>बागली MPEB</title></head>
-  <body style="font-family:sans-serif;text-align:center;padding:40px 10px;color:#333">लोड हो रहा है…
-  <script>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>बागली MPEB</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px 10px;color:#333">लोड हो रहा है…
+<script>
   window.EXEC="https://script.google.com/macros/s/AKfycbxdThSwJhBebyShBXCxZkqYncPcYhCpWUf404CvSECOq7Mj5lzuJ9ovVMuQITvEBaOojA/exec";
-var K="page_entry";
-function show(h){document.open();document.write(h);document.close()}
-var c=null;try{c=localStorage.getItem(K)}catch(e){}
-if(c)show(c);
-fetch(window.EXEC+"?raw=entry").then(function(r){return r.json()}).then(function(j){
-    try{localStorage.setItem(K,j.html)}catch(e){}
-  if(!c)show(j.html);
-}).catch(function(){if(!c)document.body.innerHTML="नेटवर्क नहीं है — इंटरनेट चालू करके पेज दोबारा खोलें"});
+  var K="page_entry",c=null;
+  function show(h){document.open();document.write(h);document.close()}
+  try{c=localStorage.getItem(K)}catch(e){}
+  if(c)window.addEventListener("load",function(){show(c)});
+  fetch(window.EXEC+"?raw=entry").then(function(r){return r.json()}).then(function(j){
+      if(j.html===c)return;
+      try{localStorage.setItem(K,j.html)}catch(e){}
+      if(!c)show(j.html);else location.reload();
+  }).catch(function(){if(!c)document.body.innerHTML="नेटवर्क नहीं है — इंटरनेट चालू करके पेज दोबारा खोलें"});
 </script></body></html>
-  
+
+</script></title></head>
